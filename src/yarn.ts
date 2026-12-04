@@ -5,7 +5,7 @@ import {which} from '@actions/io'
 export const ensureYarnIsInstalled = async (): Promise<void> => {
   try {
     await which('yarn', true)
-  } catch (e) {
+  } catch {
     await exec('npm install --global yarn')
   }
 

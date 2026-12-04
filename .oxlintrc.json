@@ -1,0 +1,100 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "node": true
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": ["dist/", "lib/"],
+  "rules": {
+    "eqeqeq": ["error", "smart"],
+    "func-style": ["error", "expression"],
+    "no-case-declarations": "error",
+    "no-console": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-implied-eval": "error",
+    "no-inner-declarations": "error",
+    "no-redeclare": "error",
+    "no-return-assign": "error",
+    "no-sequences": "error",
+    "no-shadow": "error",
+    "no-throw-literal": "error",
+    "no-unused-vars": "error",
+    "no-useless-concat": "error",
+    "no-var": "error",
+    "object-shorthand": "error",
+    "one-var": ["error", "never"],
+    "prefer-promise-reject-errors": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "prefer-template": "error",
+
+    "import/default": "error",
+    "import/first": "error",
+    "import/no-absolute-path": "error",
+    "import/no-amd": "error",
+    "import/no-anonymous-default-export": "error",
+    "import/no-commonjs": "error",
+    "import/no-duplicates": "error",
+    "import/no-dynamic-require": "error",
+    "import/no-mutable-exports": "error",
+    "import/no-named-as-default": "error",
+    "import/no-named-as-default-member": "error",
+    "import/no-webpack-loader-syntax": "error",
+
+    "unicorn/filename-case": ["error", {"case": "kebabCase"}],
+
+    "typescript/array-type": "error",
+    "typescript/await-thenable": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/consistent-type-assertions": "error",
+    "typescript/explicit-function-return-type": [
+      "error",
+      {"allowExpressions": true}
+    ],
+    "typescript/explicit-member-accessibility": [
+      "error",
+      {"accessibility": "no-public"}
+    ],
+    "typescript/no-array-constructor": "error",
+    "typescript/no-empty-interface": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extraneous-class": "error",
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        "allowForKnownSafeCalls": [
+          {
+            "from": "package",
+            "package": "node:test",
+            "name": ["describe", "test"]
+          }
+        ]
+      }
+    ],
+    "typescript/no-for-in-array": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-qualifier": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-useless-constructor": "error",
+    "typescript/no-var-requires": "error",
+    "typescript/prefer-for-of": "warn",
+    "typescript/prefer-function-type": "warn",
+    "typescript/prefer-includes": "error",
+    "typescript/prefer-string-starts-ends-with": "error",
+    "typescript/promise-function-async": "error",
+    "typescript/require-array-sort-compare": "error",
+    "typescript/restrict-plus-operands": "error",
+    "typescript/unbound-method": "error"
+  }
+}

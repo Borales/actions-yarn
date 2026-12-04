@@ -6,22 +6,22 @@ on:
     branches:
       - master
     paths-ignore:
-      - '**.md'
+      - "**.md"
   pull_request:
     paths-ignore:
-      - '**.md'
+      - "**.md"
 
 jobs:
   check-dist:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set Node.js 20
-        uses: actions/setup-node@v4.4.0
+      - name: Set Node.js 24
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install dependencies
         run: yarn
@@ -30,6 +30,9 @@ jobs:
         run: |
           yarn build
           yarn package
+      - name: Run the action tests against the rebuilt dist/
+        run: yarn test
+
       - name: Compare the expected and actual dist/ directories
         run: |
           if [ "$(git diff --ignore-space-at-eol dist/ | wc -l)" -gt "0" ]; then
@@ -40,7 +43,7 @@ jobs:
         id: diff
 
       # If index.js was different than expected, upload the expected version as an artifact
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ failure() && steps.diff.conclusion == 'failure' }}
         with:
           name: dist
