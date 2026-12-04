@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    "erasableSyntaxOnly": true /* Node runs these files by stripping types: forbid syntax it cannot strip (enums, namespaces...). */,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}

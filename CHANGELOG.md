@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 6.0.0 (4 Dec 2026)
+
+- Switching to `node24`
+- Upgraded `@actions/core`, `@actions/exec` and `@actions/io` to v3 (the action is now bundled as ESM)
+
 ## 5.0.0 (3 Feb 2024)
 
 - Switching to `node20`
