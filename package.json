@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@vercel/ncc": "^0.45.0",
+    "@vercel/ncc": "^0.45.1",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
